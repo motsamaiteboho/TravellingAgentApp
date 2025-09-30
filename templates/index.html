@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Traveling Agent | Holiday Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/darkly/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(to bottom right, #e0f7fa, #f1f8ff);
+        min-height: 100vh;
+        margin-inline: 40px;
+      }
+      .card {
+        border-radius: 1rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+      .hero {
+        background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80")
+          center/cover no-repeat;
+        border-radius: 1rem;
+        color: white;
+        padding: 4rem 2rem;
+        text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.6);
+      }
+      .plan {
+        border-left: 5px solid #098e97;
+        color: #0c1b4dc9;
+        background: #fff;
+      }
+      .form-wrapper {
+        max-width: 1000px; /* makes the form nice & wide */
+        margin: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Traveling Agent</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Planner</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Destinations</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Support</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="container my-5">
+      <div class="hero text-center">
+        <h1 class="display-5 fw-bold">Plan Your Perfect Holiday ✈️🌍</h1>
+        <p class="lead">
+          Let our Traveling Agent suggest the best holiday plan for your budget
+          and destination.
+        </p>
+      </div>
+    </div>
+
+    <!-- Wider Form Section -->
+    <div class="container mb-5">
+      <div class="form-wrapper">
+        <div class="card p-4">
+          <h3 class="text-center text-primary mb-4">
+            <i class="bi bi-calendar-heart me-2"></i>Holiday Planner
+          </h3>
+
+          <form method="POST">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  ><i class="bi bi-cash-coin me-1"></i> Budget (R)</label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  name="budget"
+                  value="2000"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  ><i class="bi bi-airplane-fill me-1"></i> Departure
+                  Airport</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="departure"
+                  value="JNB"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  ><i class="bi bi-geo-alt-fill me-1"></i> Destination
+                  Airport</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="destination"
+                  value="CPT"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  ><i class="bi bi-building me-1"></i> City</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="city"
+                  value="Cape Town"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label"
+                  ><i class="bi bi-calendar-event me-1"></i> Departure
+                  Date</label
+                >
+                <input
+                  type="date"
+                  class="form-control"
+                  name="departure_date"
+                  value="2025-09-15"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <!-- You can leave this empty for alignment or add another field later -->
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-suitcase-fill me-2"></i> Generate Holiday Plan
+              </button>
+            </div>
+          </form>
+
+          {% if plan %}
+          <div class="plan mt-4 p-4 rounded">
+            <h4 class="text-primary mb-3">
+              <i class="bi bi-map-fill me-2"></i>Your Holiday Plan
+            </h4>
+            <p class="mb-0">{{ plan | safe }}</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white text-center py-3">
+      <small>© 2025 Traveling Agent | Designed with ❤️ using Bootstrap</small>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
